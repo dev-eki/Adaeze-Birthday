@@ -639,7 +639,7 @@ function initLoveTerminal(quest, threeScene) {
   let noteIdx = 0;
 
   const sweetNotes = [
-    "> Remember when you joked 'See Chelsea in your dreams' before we slept? Still funny.",
+    "> Remember when you said 'See me in your dreams' before we slept? Still Love it.",
     "> My Saturday 1pm sleep-ins never stand a chance when I'm waiting for your message.",
     "> Still laughing at 'Please delete our chat before them gather beat me ohhh'.",
     "> Between work stress and solar installations, you're still my favorite peace of mind."
