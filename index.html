@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 22nd Birthday, Nweke Adaeze | Chapter XXII</title>
+  <meta name="description" content="An interactive 22nd birthday experience crafted by Ekanem for Nweke Adaeze." />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FAD2E1'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='bold' fill='%233A1824'%3E22%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Swiper.js CSS -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+  />
+
+  <!-- GLightbox CSS -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css"
+  />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Fixed Lightweight Three.js 3D Atmospheric Background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Zero-Blur Soft Radial Ambient Glows -->
+  <div class="ambient-aurora" aria-hidden="true">
+    <span class="aurora-orb orb-1"></span>
+    <span class="aurora-orb orb-2"></span>
+  </div>
+
+  <!-- Sleek Glass Preloader -->
+  <div id="preloader" class="preloader-overlay" role="status" aria-label="Loading birthday experience">
+    <div class="preloader-glass">
+      <div class="preloader-crest">
+        <span class="crest-monogram">N.A</span>
+        <span class="crest-roman">XXII</span>
+      </div>
+      <p class="preloader-label">Preparing Adaeze&rsquo;s 22nd Chapter</p>
+      <div class="preloader-track">
+        <div class="preloader-bar" id="preloader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Glass Navigation + Live 5-Step Quest Progress -->
+  <header class="top-nav-wrap">
+    <nav class="glass-nav container-xl d-flex align-items-center justify-content-between gap-2">
+      <a href="#hero" class="nav-brand text-decoration-none" data-scroll-to="#hero">
+        <span class="brand-dot"></span>
+        <span>Adaeze <em class="font-serif">XXII</em></span>
+      </a>
+      <ul class="nav-links d-none d-lg-flex align-items-center list-unstyled mb-0 gap-4">
+        <li><a href="#engineer-terminal" data-scroll-to="#engineer-terminal">Love Build</a></li>
+        <li><a href="#chat-vault" data-scroll-to="#chat-vault">Memory Quiz</a></li>
+        <li><a href="#moments" data-scroll-to="#moments">Moments</a></li>
+        <li><a href="#reasons" data-scroll-to="#reasons">Reasons</a></li>
+        <li><a href="#letter" data-scroll-to="#letter">Letter</a></li>
+        <li><a href="#cake-finale" data-scroll-to="#cake-finale">Make a Wish</a></li>
+      </ul>
+      <div class="quest-pill" id="quest-pill" title="Unlock all 5 surprises">
+        <span class="quest-dots" aria-hidden="true">
+          <span class="q-dot" data-quest-dot="code"></span>
+          <span class="q-dot" data-quest-dot="quiz"></span>
+          <span class="q-dot" data-quest-dot="deck"></span>
+          <span class="q-dot" data-quest-dot="letter"></span>
+          <span class="q-dot" data-quest-dot="wish"></span>
+        </span>
+        <span class="quest-count" id="quest-count">0/5 Unlocked</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Floating Interactive Toast -->
+  <div id="magic-toast" class="magic-toast" role="status" aria-live="polite"></div>
+
+  <!-- Grand Completion Easter Egg Banner (shown when 5/5 unlocked) -->
+  <div id="quest-complete-banner" class="quest-complete-banner" aria-hidden="true">
+    <div class="quest-complete-card">
+      <button type="button" class="quest-close-btn" id="quest-banner-close" aria-label="Close bonus note">&times;</button>
+      <span class="mystery-badge">5/5 Unlocked &middot; All Surprises Found</span>
+      <h3 class="font-serif mt-1 mb-2">Omo, You Cleared Everything, Babe!</h3>
+      <p class="mb-3">
+        Every single surprise unlocked. Screenshot this and show Ekanem in person today to claim an extra long hug, forehead kisses, and a proper food date.
+      </p>
+      <button type="button" class="btn-tuck-letter" id="quest-confetti-again">Celebrate Again</button>
+    </div>
+  </div>
+
+  <main class="main-stage">
+    <!-- =========================================================
+         SECTION 1: HERO ENTRANCE
+    ========================================================== -->
+    <section id="hero" class="hero-section d-flex align-items-center justify-content-center min-vh-100">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-10 col-xl-9 text-center">
+            <div class="hero-glass-frame mx-auto">
+              <div class="hero-eyebrow hero-stagger">
+                <span class="gold-line"></span>
+                <span>Edition XXII &middot; Born December 18, 2004</span>
+                <span class="gold-line"></span>
+              </div>
+
+              <h1 class="hero-title font-serif hero-stagger">
+                <span class="title-line">Happy 22nd Birthday,</span>
+                <span class="title-line name-highlight">Nweke Adaeze</span>
+              </h1>
+
+              <p class="hero-subtitle hero-stagger mx-auto">
+                December 18 &mdash; Celebrating the sweetest girl in my world.
+              </p>
+
+              <p class="hero-mission-hint hero-stagger">
+                I built <strong>5 little interactive surprises</strong> inside this page for you, babe&mdash;play through each one.
+              </p>
+
+              <div class="hero-cta-wrap hero-stagger">
+                <button
+                  id="open-experience-btn"
+                  type="button"
+                  class="btn-luxury-pill"
+                >
+                  <span class="btn-text">Open Your Birthday Experience</span>
+                  <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="hero-scroll-cue hero-stagger" aria-hidden="true">
+                <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+                <span class="scroll-caption">Scroll &amp; play along</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: SIMPLE "ENGINEERED WITH LOVE" BIRTHDAY CARD
+    ========================================================== -->
+    <section id="engineer-terminal" class="section-pad">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+          <div class="col-12 col-lg-8 reveal-up">
+            <span class="section-kicker">01 &middot; Engineered By Ekanem</span>
+            <h2 class="section-heading font-serif">Built From Scratch, Just For You</h2>
+            <p class="section-lead mx-auto">
+              Instead of a normal birthday card, I built you a little interactive program. Tap <strong>Start Birthday Magic</strong> below to run it.
+            </p>
+          </div>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-10 col-xl-8 reveal-up">
+            <div class="ide-glass-window">
+              <div class="ide-topbar d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="ide-traffic-lights" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span class="ide-filename">adaeze_birthday_22</span>
+                </div>
+                <button type="button" id="run-love-code-btn" class="btn-ide-run">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                  <span id="run-btn-label">Start Birthday Magic</span>
+                </button>
+              </div>
+
+              <!-- Plain-English, Easy-to-Read Love Spec -->
+              <div class="ide-code-body">
+                <div class="simple-spec-grid">
+                  <div class="spec-row"><span class="ln">01</span> <span class="spec-key">Birthday Girl:</span> <span class="spec-val">Nweke Adaeze</span></div>
+                  <div class="spec-row"><span class="ln">02</span> <span class="spec-key">Her Brand:</span> <span class="spec-val">Dze&rsquo;s Sparkles (Always glowing)</span></div>
+                  <div class="spec-row"><span class="ln">03</span> <span class="spec-key">Turning Today:</span> <span class="spec-val">22 years of pure sweetness</span></div>
+                  <div class="spec-row"><span class="ln">04</span> <span class="spec-key">Today&rsquo;s Plan:</span> <span class="spec-val">Spoil you properly, zero stress</span></div>
+                </div>
+              </div>
+
+              <div class="ide-console" id="ide-console">
+                <div class="console-header">
+                  <span>LIVE STATUS</span>
+                  <span class="console-status" id="console-status">Ready &mdash; Tap &ldquo;Start Birthday Magic&rdquo;</span>
+                </div>
+                <div class="console-logs" id="console-logs">
+                  <div class="log-line muted">&gt; Tap &ldquo;Start Birthday Magic&rdquo; above to begin...</div>
+                </div>
+
+                <div class="ide-commands" id="ide-commands">
+                  <span class="cmd-prompt-label">Tap any button below for a little bonus:</span>
+                  <div class="d-flex flex-wrap gap-2 mt-2">
+                    <button type="button" class="cmd-chip" data-cmd="kiss">Send Virtual Kiss</button>
+                    <button type="button" class="cmd-chip" data-cmd="rice">Claim Rice Pass</button>
+                    <button type="button" class="cmd-chip" data-cmd="note">Little Memory Note</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: TRICKY WHATSAPP MEMORY CHECK
+    ========================================================== -->
+    <section id="chat-vault" class="section-pad">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+          <div class="col-12 col-lg-8 reveal-up">
+            <span class="section-kicker">02 &middot; Real Receipts From Our Chat</span>
+            <h2 class="section-heading font-serif">How Well Do You Remember Us?</h2>
+            <p class="section-lead mx-auto">
+              Out of 12,600+ messages between us, I picked 3 exact lines you sent. Look closely&mdash;the options are tricky on purpose!
+            </p>
+          </div>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-9 reveal-up">
+            <div class="vault-glass-card">
+              <div class="vault-topbar d-flex align-items-center justify-content-between mb-4">
+                <span class="vault-badge" id="quiz-progress-badge">Receipt 1 of 3</span>
+                <span class="vault-date-tag" id="quiz-date-tag">Aug 30, 2026</span>
+              </div>
+
+              <div id="quiz-stage">
+                <h3 class="vault-question font-serif" id="quiz-question"></h3>
+                <div class="vault-options d-grid gap-3 mt-4" id="quiz-options"></div>
+                <div class="vault-reaction mt-3" id="quiz-reaction" aria-live="polite"></div>
+              </div>
+
+              <div class="vault-unlocked-card text-center" id="vault-unlocked-card" aria-hidden="true">
+                <span class="mystery-badge">3/3 Verified &middot; Sharp Memory</span>
+                <h3 class="font-serif mt-2 mb-2">Okay, You Actually Remember!</h3>
+                <p class="vault-quote-box mb-3">
+                  &ldquo;If we are going to a hotel, no touching that will lead to another thing, oh&mdash;because two people that are in love in a room... hmm &#128553;&#128553;&rdquo;
+                  <span class="d-block mt-1 quote-date">&mdash; Your exact message, Oct 26, 2026 &#128527;&#128514;</span>
+                </p>
+                <p class="mb-0 text-plum-soft">
+                  Even down to our late-night laughs and playful rules, every chapter with you is my favorite.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: OUR FAVORITE MOMENTS (HYBRID GALLERY)
+    ========================================================== -->
+    <section id="moments" class="section-pad">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+          <div class="col-12 col-lg-8 reveal-up">
+            <span class="section-kicker">03 &middot; Captured Memories</span>
+            <h2 class="section-heading font-serif">Our Favorite Moments</h2>
+            <p class="section-lead mx-auto">
+              Tap any card below to watch or view it full-screen&mdash;your background music pauses automatically for videos.
+            </p>
+          </div>
+        </div>
+
+        <div id="moments-grid" class="row g-4 justify-content-center align-items-stretch"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: REASONS I LOVE YOU (SWIPER 3D CARD STACK)
+    ========================================================== -->
+    <section id="reasons" class="section-pad">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <div class="col-12 col-lg-5 reveal-up text-center text-lg-start">
+            <span class="section-kicker">04 &middot; Interactive Deck</span>
+            <h2 class="section-heading font-serif">Reasons I Love You</h2>
+            <p class="section-lead mb-3 mx-auto mx-lg-0">
+              Swipe or tap through all 6 cards&mdash;reach the end to unlock a <strong>hidden 7th card</strong> at the back of the deck.
+            </p>
+
+            <div class="bonus-unlock-pill mb-4 mx-auto mx-lg-0" id="bonus-unlock-pill">
+              <span class="bonus-dot"></span>
+              <span id="bonus-pill-text">Swipe to card 06 to unlock secret #07</span>
+            </div>
+
+            <div class="swiper-controls-custom d-inline-flex align-items-center gap-3">
+              <button type="button" class="glass-icon-btn" id="reasons-prev" aria-label="Previous reason">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <span class="deck-counter" id="deck-counter">01 / 06</span>
+              <button type="button" class="glass-icon-btn" id="reasons-next" aria-label="Next reason">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-7 reveal-up">
+            <div class="reasons-deck-stage mx-auto">
+              <div class="swiper reasons-swiper" id="reasons-swiper">
+                <div class="swiper-wrapper" id="reasons-wrapper"></div>
+              </div>
+              <p class="swipe-hint text-center mt-4 mb-0">
+                <span>Swipe or drag the cards</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: A NOTE FROM YOUR "CHEAKY BOY" (3D ENVELOPE)
+    ========================================================== -->
+    <section id="letter" class="section-pad">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+          <div class="col-12 col-lg-7 reveal-up">
+            <span class="section-kicker">05 &middot; Sealed With Love</span>
+            <h2 class="section-heading font-serif">A Note From Your &ldquo;Cheaky Boy&rdquo;</h2>
+            <p class="section-lead mx-auto">
+              Tap the gold wax seal to break it open, read your letter, and stamp a kiss back when you&rsquo;re done.
+            </p>
+          </div>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-12 col-md-10 col-lg-8 reveal-up">
+            <div class="envelope-stage" id="envelope-stage">
+              <div
+                class="envelope-wrapper"
+                id="envelope-trigger"
+                role="button"
+                tabindex="0"
+                aria-expanded="false"
+                aria-label="Open birthday letter from Ekanem"
+              >
+                <div class="envelope-back"></div>
+
+                <article class="letter-card" id="letter-card" aria-hidden="true">
+                  <div class="letter-paper-texture">
+                    <div class="letter-header d-flex align-items-center justify-content-between">
+                      <span class="letter-stamp">DEC 18 &middot; XXII</span>
+                      <span class="letter-to">To: Mrs. Rice</span>
+                    </div>
+                    <h3 class="letter-salutation font-serif">My Dearest Adaeze,</h3>
+                    <div class="letter-body">
+                      <p>
+                        From confusing you in church back in the day to talking every night until we forget the time, you quietly became my favorite part of every single day. Even when work gets crazy or I&rsquo;m half-asleep on my phone, seeing your name pop up still makes me smile.
+                      </p>
+                      <p>
+                        I love your soft heart, how hardworking and glowing you are with Dze&rsquo;s Sparkles, your Saturday sleep-ins, and even your funniest warnings to delete our chat before anybody sees my phone. You make being your man feel effortless.
+                      </p>
+                      <p class="mb-0">
+                        Happy 22nd Birthday, baby. Keep smelling amazing, keep shining, and get ready for me to celebrate you properly today.
+                      </p>
+                    </div>
+                    <div class="letter-footer d-flex flex-wrap align-items-end justify-content-between gap-2 mt-4">
+                      <div>
+                        <span class="letter-closing-label">Forever yours,</span>
+                        <div class="letter-signature font-serif">Your &ldquo;Cheaky Boy&rdquo; &mdash; Ekanem</div>
+                      </div>
+                      <div class="d-flex align-items-center gap-2">
+                        <button type="button" class="btn-stamp-kiss" id="stamp-kiss-btn">
+                          Stamp a Kiss &#9829;
+                        </button>
+                        <button type="button" class="btn-tuck-letter" id="tuck-letter-btn">
+                          Fold Letter
+                        </button>
+                      </div>
+                    </div>
+                    <div class="kiss-seal-mark" id="kiss-seal-mark" aria-hidden="true">KISS RECEIVED &#9829;</div>
+                  </div>
+                </article>
+
+                <div class="envelope-pocket-left"></div>
+                <div class="envelope-pocket-right"></div>
+                <div class="envelope-pocket-bottom"></div>
+
+                <div class="envelope-flap" id="envelope-flap">
+                  <div class="flap-front"></div>
+                  <div class="flap-inner"></div>
+                </div>
+
+                <div class="wax-seal" id="wax-seal">
+                  <div class="wax-seal-ring">
+                    <span class="wax-monogram font-serif">A</span>
+                  </div>
+                  <span class="seal-tap-hint">Tap to Open</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 7: TIMELESS WRISTWATCH + 22ND BIRTHDAY CAKE FINALE
+    ========================================================== -->
+    <section id="cake-finale" class="section-pad pb-extra">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+          <div class="col-12 col-lg-8 reveal-up">
+            <span class="section-kicker">06 &middot; Make A Wish</span>
+            <h2 class="section-heading font-serif">Twenty-Two &amp; Timeless</h2>
+            <p class="section-lead mx-auto">
+              First, tap your watch dial to set it to <strong>12:18</strong> (your birthday!)&mdash;then make a wish and blow out your candles.
+            </p>
+          </div>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-9 reveal-up">
+            <div class="finale-glass-card text-center">
+              <div class="watch-ritual-wrap mb-4">
+                <button type="button" class="luxury-watch-dial" id="watch-dial-btn" aria-pressed="false">
+                  <span class="watch-bezel">
+                    <span class="watch-face">
+                      <span class="watch-brand font-serif">ADAEZE</span>
+                      <span class="watch-hand hour-hand" id="watch-hour"></span>
+                      <span class="watch-hand min-hand" id="watch-min"></span>
+                      <span class="watch-center-pin"></span>
+                    </span>
+                  </span>
+                  <span class="watch-crown"></span>
+                </button>
+                <div class="watch-caption mt-2" id="watch-caption">
+                  Tap the watch to set time to <strong>12:18</strong>
+                </div>
+              </div>
+
+              <div class="cake-stage mx-auto" id="cake-stage">
+                <div class="cake-glow-aura" id="cake-glow-aura"></div>
+
+                <div class="candles-row" id="candles-row">
+                  <div class="candle">
+                    <div class="smoke-plume">
+                      <span class="smoke-wisp"></span>
+                      <span class="smoke-wisp"></span>
+                      <span class="smoke-wisp"></span>
+                    </div>
+                    <div class="flame-wrap">
+                      <span class="flame-halo"></span>
+                      <span class="flame"></span>
+                    </div>
+                    <div class="wick"></div>
+                    <div class="candle-stick"></div>
+                  </div>
+
+                  <div class="candle candle-tall">
+                    <div class="smoke-plume">
+                      <span class="smoke-wisp"></span>
+                      <span class="smoke-wisp"></span>
+                      <span class="smoke-wisp"></span>
+                    </div>
+                    <div class="flame-wrap">
+                      <span class="flame-halo"></span>
+                      <span class="flame"></span>
+                    </div>
+                    <div class="wick"></div>
+                    <div class="candle-stick"></div>
+                  </div>
+
+                  <div class="cake-age-topper font-serif" aria-label="22">22</div>
+
+                  <div class="candle candle-tall">
+                    <div class="smoke-plume">
+                      <span class="smoke-wisp"></span>
+                      <span class="smoke-wisp"></span>
+                      <span class="smoke-wisp"></span>
+                    </div>
+                    <div class="flame-wrap">
+                      <span class="flame-halo"></span>
+                      <span class="flame"></span>
+                    </div>
+                    <div class="wick"></div>
+                    <div class="candle-stick"></div>
+                  </div>
+
+                  <div class="candle">
+                    <div class="smoke-plume">
+                      <span class="smoke-wisp"></span>
+                      <span class="smoke-wisp"></span>
+                      <span class="smoke-wisp"></span>
+                    </div>
+                    <div class="flame-wrap">
+                      <span class="flame-halo"></span>
+                      <span class="flame"></span>
+                    </div>
+                    <div class="wick"></div>
+                    <div class="candle-stick"></div>
+                  </div>
+                </div>
+
+                <div class="cake-tier tier-top">
+                  <div class="cake-icing-drip">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="cake-pearls"></div>
+                </div>
+                <div class="cake-tier tier-bottom">
+                  <div class="cake-icing-drip">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="cake-gold-ribbon"></div>
+                </div>
+                <div class="cake-pedestal">
+                  <div class="pedestal-stem"></div>
+                  <div class="pedestal-base"></div>
+                </div>
+              </div>
+
+              <div class="wish-cta-wrap mt-4" id="wish-cta-wrap">
+                <button type="button" id="blow-candles-btn" class="btn-luxury-pill btn-gold-accent">
+                  <span class="btn-text">Make a Wish &amp; Blow Out the Candles</span>
+                </button>
+              </div>
+
+              <div class="mystery-reveal-perspective mt-4" id="mystery-reveal-wrap">
+                <div class="mystery-gold-card" id="mystery-gold-card" aria-hidden="true">
+                  <div class="mystery-badge">Secret Surprise Unlocked</div>
+                  <h3 class="mystery-title font-serif">Happy 22nd Birthday, Adaeze!</h3>
+                  <p class="mystery-copy mb-0">
+                    Happy 22nd Birthday, Adaeze! Your real gift isn&rsquo;t on this screen&mdash;I&rsquo;m keeping it a secret until I see you in person. Get ready for your &lsquo;Cheaky Boy&rsquo; to surprise you &#10084;&#65039;
+                  </p>
+                  <button type="button" id="relight-candles-btn" class="btn-relight mt-3">
+                    Relight Candles
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer text-center py-4">
+    <p class="mb-0">Crafted with love by <strong>Ekanem</strong> for <strong>Nweke Adaeze</strong> &middot; Dec 18, 2004 &mdash; Chapter XXII</p>
+  </footer>
+
+  <!-- Floating Ambient Audio Controller -->
+  <div class="audio-pill-dock">
+    <button
+      type="button"
+      id="audio-toggle-btn"
+      class="audio-glass-pill"
+      aria-pressed="false"
+      aria-label="Toggle romantic background music"
+    >
+      <span class="eq-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span class="audio-pill-text" id="audio-status-text">Play Vibe</span>
+    </button>
+  </div>
+
+  <audio id="bg-audio" loop preload="metadata"></audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
